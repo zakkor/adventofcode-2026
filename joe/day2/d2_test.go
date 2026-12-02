@@ -7,3 +7,17 @@ var input = "ogovovbbvooobbvorgogbgvrovgogvgvrgvggvrgvbrbvvgroooooooovvgrvgvggob
 func Test_p1(t *testing.T) {
 	t.Log(p1(input))
 }
+
+func Test_p2_simple(t *testing.T) {
+	t.Log(p2_simple([]byte(input)))
+}
+
+func Test_p2(t *testing.T) {
+	t.Log(p2(input))
+}
+
+func Test_p2_impl_match(t *testing.T) {
+	if p2_simple([]byte(input)) != p2(input) {
+		t.FailNow()
+	}
+}
