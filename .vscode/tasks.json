@@ -1,0 +1,24 @@
+{
+  // ⌘⇧B runs the day open in the editor on its input.txt. "watch this day"
+  // (Terminal → Run Task) starts ./watch for it in a terminal panel.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "run this day",
+      "type": "shell",
+      "command": "simple ${fileBasename} input.txt",
+      "options": { "cwd": "${fileDirname}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "watch this day",
+      "type": "shell",
+      "command": "${workspaceFolder}/watch ${fileBasenameNoExtension}",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}

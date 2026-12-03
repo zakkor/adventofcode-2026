@@ -1,0 +1,43 @@
+// Day 2
+// https://adventofcode.com/2026/day/2
+
+load: '../aoc.simple'.
+
+input = readFile: (arguments isEmpty ifTrue: [ 'input.txt' ] False: [ arguments first ]).
+
+distanceFrom: from To: to => (
+    ring = 'roygbv'.
+    d <- (ring indexOf: to) - (ring indexOf: from).
+    d <= 0 ifTrue: [ d: 6 - d abs ].
+    d
+).
+
+part1 => (
+    cur <- 'r'. total <- 0.
+    input each: [ w =>
+        total: total + (distanceFrom: cur To: w).
+        cur: w.
+    ].
+    total
+).
+
+part2 => (
+    ways = input clone asList.
+    total <- 0.
+    cur <- 'r'.
+    [ ways isNotEmpty ] whileTrue: [
+        available = ways asSet.
+        best <- 0. bestW <- nil.
+        available each: [ w =>
+            d = distanceFrom: cur To: w.
+            d >= best ifTrue: [ best: d. bestW: w. ]
+        ].
+        total: total + best.
+        cur: bestW.
+        ways remove: bestW.
+    ].
+    total
+).
+
+('part 1: ', part1) println.
+('part 2: ', part2) println.

@@ -1,0 +1,15 @@
+// Day {{N}}
+// https://adventofcode.com/2026/day/{{N}}
+
+load: '../aoc.simple'.
+
+input = readFile: (arguments isEmpty ifTrue: [ 'input.txt' ] False: [ arguments first ]).
+
+part1 => (
+    0 ).
+
+part2 => (
+    0 ).
+
+('part 1: ', part1) println.
+('part 2: ', part2) println.

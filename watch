@@ -1,0 +1,37 @@
+#!/bin/zsh
+# Runs a day, and runs it again each time you save its .simple, its input or
+# aoc.simple. A run still going when you save is stopped first. Ctrl-C quits.
+#
+#   ./watch 3             day03/day03.simple on day03/input.txt
+#   ./watch 3 example     on day03/example.txt
+zmodload zsh/datetime
+[[ $1 == (day|)<1-25> ]] || { print -u2 "usage: ./watch <day 1-25> [input|example|file.txt]"; exit 2 }
+n=$(( ${1#day} ))
+day=day${(l:2::0:)n}
+text=${2:-input}
+[[ $text == *.txt ]] || text=$text.txt
+cd ${0:A:h}/$day 2>/dev/null || { print -u2 "no $day/ yet: ./new $n"; exit 1 }
+
+run() {
+    clear
+    print -P "%F{8}$day $text  $(strftime %T $EPOCHSECONDS)%f"
+    local start=$EPOCHREALTIME
+    simple $day.simple $text
+    local rc=$? exited=
+    (( rc )) && exited="exit $rc, "
+    print -P "%F{8}$exited$(printf %.3f $(( EPOCHREALTIME - start )))s%f"
+}
+
+stop() { [[ -n $pid ]] && { pkill -P $pid; kill $pid; wait $pid } 2>/dev/null }
+trap 'stop; exit' INT TERM
+
+last= pid=
+while true; do
+    now=$(stat -f %Fm *.simple(N) *.txt(N) ../aoc.simple(N))
+    if [[ $now != $last ]]; then
+        last=$now
+        stop
+        run & pid=$!
+    fi
+    sleep 0.2
+done

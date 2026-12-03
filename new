@@ -1,0 +1,12 @@
+#!/bin/zsh
+# Makes a day's folder from template.simple: ./new 3 makes day03/ holding
+# day03.simple, and input.txt and example.txt to paste into.
+[[ $1 == (day|)<1-25> ]] || { print -u2 "usage: ./new <day 1-25>"; exit 2 }
+n=$(( ${1#day} ))
+day=day${(l:2::0:)n}
+cd ${0:A:h}
+[[ -e $day ]] && { print -u2 "$day already exists"; exit 1 }
+mkdir $day
+sed "s/{{N}}/$n/g" template.simple > $day/$day.simple
+touch $day/input.txt $day/example.txt
+print "made $day/: paste the example into $day/example.txt, then ./watch $n example"

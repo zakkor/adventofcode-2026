@@ -1,0 +1,3 @@
+// Helpers every day loads. What is defined here is global, and a kind is
+// given more methods with _AddSlots:, as in
+//     vector _AddSlots: { second => at: 1 }.

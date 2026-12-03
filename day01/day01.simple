@@ -1,0 +1,13 @@
+// Day 1
+// https://adventofcode.com/2026/day/1
+
+input = readFile: (arguments isEmpty ifTrue: [ 'input.txt' ] False: [ arguments first ]).
+
+counts = input lines map: [ _ asNumber ]; tally.
+sorted = counts keys sortedBy: [ counts at: _ ].
+
+part1 => sorted from: 2 UpTo: 3. //; product.
+part2 => sorted first: 3; product.
+
+'part 1: ', part1; println.
+'part 2: ', part2; println.
