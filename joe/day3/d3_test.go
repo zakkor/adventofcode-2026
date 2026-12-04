@@ -147,13 +147,16 @@ var input = []string{
 }
 
 var simple = []string{
-	"#..#",
 	".##.",
 	".##.",
-	"#..#",
 }
 
 func Test_p1(t *testing.T) {
 	t.Log(p1(input))
 	t.Log(p1(simple))
+}
+
+func Test_p2(t *testing.T) {
+	t.Log(p2(input))
+	t.Log(p2(simple))
 }
