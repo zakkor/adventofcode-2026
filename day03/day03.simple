@@ -53,7 +53,7 @@ findTrees: lines From: startRow Col: startCol => (
         row >= startRow ifTrue: [
             line eachIndexed: [ col cell =>
                 (row > startRow or: [ col > startCol ]) ifTrue: [
-                    (cell == '#') ifTrue: [
+                    (cell == '#') and: [startCol < col]; ifTrue: [
                         trees add: row @ col
                     ]
                 ]
@@ -63,20 +63,18 @@ findTrees: lines From: startRow Col: startCol => (
     ^ trees
 ).
 
-gridX = lines first size.
-gridY = lines size.
+gridY = lines first size.
+gridX = lines size.
 
 isRotatedSquare: lines TopLeft: tl TopRight: tr => (
     offset = tl - tr.
     bl = (tl x - offset y) @ (tl y + offset x).
     bl x >= gridX or: [bl y >= gridY]; or: [bl x < 0]; or: [bl y < 0]; ifTrue: [ ^ false ].
-    bls = lines at: bl x; at: bl y; == '#'.
-    bls ifFalse: [ ^ false ].
+    (lines at: bl x; at: bl y; == '#') ifFalse: [ ^ false ].
 
     br = (tr x - offset y) @ (tr y + offset x).
     br x >= gridX or: [br y >= gridY]; or: [br x < 0]; or: [br y < 0]; ifTrue: [ ^ false ].
-    brs = lines at: br x; at: br y; == '#'.
-    brs ifFalse: [ ^ false ].
+    (lines at: br x; at: br y; == '#') ifFalse: [ ^ false ].
 
     ^ true
 ).
@@ -86,16 +84,17 @@ part2 => (
     lines eachIndexed: [ row line =>
         line eachIndexed: [ col cell =>
             (cell == '#') ifTrue: [
-                (findTrees: lines From: row Col: (col)) ifNotEmpty: [ candidates =>
-                    foundCount = candidates count: [ cand =>
-                        isRotatedSquare: lines TopLeft: (row @ col) TopRight: cand
+                tl = row @ col.
+                (findTrees: lines From: row Col: col) ifNotEmpty: [ candidates =>
+                    foundCount = candidates count: [ tr =>
+                        isRotatedSquare: lines TopLeft: tl TopRight: tr
                     ].
                     count: count + foundCount.
                 ].
             ].
         ].
     ].
-    count / 2
+    count
 ).
 
 ('part 1: ', part1) println.
