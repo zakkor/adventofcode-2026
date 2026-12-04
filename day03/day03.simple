@@ -5,11 +5,98 @@ load: '../aoc.simple'.
 
 input = readFile: (arguments isEmpty ifTrue: [ 'input.txt' ] False: [ arguments first ]).
 
+lines = input lines.
+
+
+                    // hasBottomRight ifTrue: [
+                    //     "topLeft: ${row -> col}" println.
+                    //     "topRight: ${row -> scanCol}" println.
+                    //     "bottomLeft: ${(row+dist) -> (col)}" println.
+                    //     "bottomRight: ${(row+dist) -> (scanCol)}" println.
+                    // ].
+
+isSquare: lines Row: row Col: col ScanCol: scanCol => (
+    hasTopRight = lines at: row; at: scanCol; == '#'.
+    hasTopRight ifFalse: [ ^ false ].
+    dist = scanCol - col.
+    (row + dist) < lines size ifFalse: [ ^ false ].
+    hasBottomLeft = lines at: (row + dist); at: col; == '#'.
+    hasBottomLeft ifFalse: [ ^ false ].
+    hasBottomRight = lines at: (row + dist); at: scanCol; == '#'.
+    ^ hasBottomRight
+).
+
 part1 => (
-    0 ).
+    count <- 0.
+    lines eachIndexed: [ row line =>
+        line eachIndexed: [ col cell =>
+            (cell == '#' and: [row < lines size]; and: [col < (line size - 1)]) ifTrue: [
+                foundCount = (col + 1 upTo: line size) count: [ scanCol =>
+                    isSquare: lines Row: row Col: col ScanCol: scanCol
+                ].
+                count: count + foundCount.
+            ].
+        ].
+    ].
+    count
+).
+
+distanceBetween: from And: to => (
+    a = (from x - to x) abs.
+    b = (from y - to y) abs.
+    (a squared + b squared) sqrt
+).
+
+findTrees: lines From: startRow Col: startCol => (
+    trees = list new.
+    lines eachIndexed: [ row line =>
+        row >= startRow ifTrue: [
+            line eachIndexed: [ col cell =>
+                (row > startRow or: [ col > startCol ]) ifTrue: [
+                    (cell == '#') ifTrue: [
+                        trees add: row @ col
+                    ]
+                ]
+            ]
+        ]
+    ].
+    ^ trees
+).
+
+gridX = lines first size.
+gridY = lines size.
+
+isRotatedSquare: lines TopLeft: tl TopRight: tr => (
+    offset = tl - tr.
+    bl = (tl x - offset y) @ (tl y + offset x).
+    bl x >= gridX or: [bl y >= gridY]; or: [bl x < 0]; or: [bl y < 0]; ifTrue: [ ^ false ].
+    bls = lines at: bl x; at: bl y; == '#'.
+    bls ifFalse: [ ^ false ].
+
+    br = (tr x - offset y) @ (tr y + offset x).
+    br x >= gridX or: [br y >= gridY]; or: [br x < 0]; or: [br y < 0]; ifTrue: [ ^ false ].
+    brs = lines at: br x; at: br y; == '#'.
+    brs ifFalse: [ ^ false ].
+
+    ^ true
+).
 
 part2 => (
-    0 ).
+    count <- 0.
+    lines eachIndexed: [ row line =>
+        line eachIndexed: [ col cell =>
+            (cell == '#') ifTrue: [
+                (findTrees: lines From: row Col: (col)) ifNotEmpty: [ candidates =>
+                    foundCount = candidates count: [ cand =>
+                        isRotatedSquare: lines TopLeft: (row @ col) TopRight: cand
+                    ].
+                    count: count + foundCount.
+                ].
+            ].
+        ].
+    ].
+    count / 2
+).
 
 ('part 1: ', part1) println.
 ('part 2: ', part2) println.
