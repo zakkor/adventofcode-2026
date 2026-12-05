@@ -1,0 +1,26 @@
+// Day 4
+// https://adventofcode.com/2026/day/4
+
+load: '../aoc.simple'.
+
+input = readFile: (arguments isEmpty ifTrue: [ 'input.txt' ] False: [ arguments first ]).
+codes = input lines.
+
+does: code RepeatEvery: n => (
+    seen = vector new: n WithAll: '?'.
+    code chunks: n; each: [ part =>
+        part eachIndexed: [ i c =>
+            c == '?' ifFalse: [
+                known = seen at: i.
+                known == '?' or: [ known == c ]; ifFalse: [ ^ false ].
+                seen at: i Put: c ] ] ].
+    true ).
+
+fewestInstructionsFor: code =>
+    1 upTo: code size; find: [ does: code RepeatEvery: _ ] IfNone: [ code size ].
+
+part1 => codes map: [ fewestInstructionsFor: _ ]; sum.
+part2 => fewestInstructionsFor: (codes join).
+
+('part 1: ', part1) println.
+('part 2: ', part2) println.
