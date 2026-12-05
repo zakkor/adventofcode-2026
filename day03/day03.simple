@@ -41,12 +41,6 @@ part1 => (
     count
 ).
 
-distanceBetween: from And: to => (
-    a = (from x - to x) abs.
-    b = (from y - to y) abs.
-    (a squared + b squared) sqrt
-).
-
 findTrees: lines From: startRow Col: startCol => (
     trees = list new.
     lines eachIndexed: [ row line =>
